@@ -1,6 +1,5 @@
 import { lookup as dnsLookup } from 'node:dns';
-import http from 'node:http';
-import https from 'node:https';
+import type http from 'node:http';
 import { isIP } from 'node:net';
 import { TelegramFileError } from '../errors.ts';
 
@@ -126,19 +125,21 @@ export async function remoteFetch(input: string, options: RemoteFetchOptions = {
 			const selected = addresses[0];
 			if (!selected) throw new TelegramFileError('Media URL DNS lookup returned no addresses.');
 			const response = await new Promise<http.IncomingMessage>((resolve, reject) => {
-				const request = (url.protocol === 'https:' ? https : http).request(
-					url,
-					{
-						signal: controller.signal,
-						agent: false,
-						// Keep URL hostname for Host and TLS SNI; never resolve it again at connection time.
-						lookup: (_host, opts, callback) => {
-							if (opts.all) callback(null, [selected]);
-							else callback(null, selected.address, selected.family);
+				const request = process
+					.getBuiltinModule(url.protocol === 'https:' ? 'node:https' : 'node:http')
+					.request(
+						url,
+						{
+							signal: controller.signal,
+							agent: false,
+							// Keep URL hostname for Host and TLS SNI; never resolve it again at connection time.
+							lookup: (_host, opts, callback) => {
+								if (opts.all) callback(null, [selected]);
+								else callback(null, selected.address, selected.family);
+							},
 						},
-					},
-					resolve,
-				);
+						resolve,
+					);
 				request.on('error', () => reject(new TelegramFileError('Media URL download failed.')));
 				request.end();
 			});

@@ -4,6 +4,10 @@ All notable changes are documented here using Keep a Changelog 1.1.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Load `node:http` and `node:https` on the first remote media fetch or file download instead of at import, so importing the package no longer pulls in Node's bundled fetch stack (import median 25.6 ms -> 10.5 ms on the reference box).
+
 ## [0.7.9] - 2026-11-10
 
 ### Added

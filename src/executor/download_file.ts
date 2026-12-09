@@ -1,4 +1,3 @@
-import * as https from 'node:https';
 import type { TelegramDb } from '../database.ts';
 import { storeFileBlob } from '../files/store_file_blob.ts';
 import type { FileEntry } from '../files/types.ts';
@@ -29,7 +28,8 @@ export async function downloadFile(
 
 function fetchBuffer(url: string): Promise<Buffer> {
 	return new Promise((resolve, reject) => {
-		https
+		process
+			.getBuiltinModule('node:https')
 			.get(url, (res) => {
 				const chunks: Buffer[] = [];
 				res.on('data', (chunk: Buffer) => chunks.push(chunk));
