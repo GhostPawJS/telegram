@@ -4,6 +4,8 @@ All notable changes are documented here using Keep a Changelog 1.1.0.
 
 ## [Unreleased]
 
+## [0.7.10] - 2026-12-15
+
 ### Changed
 
 - Load `node:http` and `node:https` on the first remote media fetch or file download instead of at import, so importing the package no longer pulls in Node's bundled fetch stack (import median 25.6 ms -> 10.5 ms on the reference box).
@@ -222,7 +224,8 @@ Tagged but never published; the release check failed on a size budget. Its chang
 
 - Initial Telegram transport, SQLite storage, rendering, streaming, and tool facade.
 
-[Unreleased]: https://github.com/GhostPawJS/telegram/compare/v0.7.9...HEAD
+[Unreleased]: https://github.com/GhostPawJS/telegram/compare/v0.7.10...HEAD
+[0.7.10]: https://github.com/GhostPawJS/telegram/compare/v0.7.9...v0.7.10
 [0.7.9]: https://github.com/GhostPawJS/telegram/compare/v0.7.8...v0.7.9
 [0.7.8]: https://github.com/GhostPawJS/telegram/compare/v0.7.7...v0.7.8
 [0.7.7]: https://github.com/GhostPawJS/telegram/compare/v0.7.6...v0.7.7
